@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wiremoon
+Comment=Manage WireGuard tunnels
+Comment[da]=Administrer WireGuard-tunneler
+Exec=wiremoon
+Icon=wiremoon
+Terminal=false
+Categories=Network;
+Keywords=vpn;wireguard;tunnel;
+StartupWMClass=wiremoon

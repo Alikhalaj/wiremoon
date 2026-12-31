@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="AppButton.qml">AppButton.qml</file>
+        <file alias="AskDialog.qml">AskDialog.qml</file>
+        <file alias="Card.qml">Card.qml</file>
+        <file alias="EditorPage.qml">EditorPage.qml</file>
+        <file alias="InfoRow.qml">InfoRow.qml</file>
+        <file alias="LogPage.qml">LogPage.qml</file>
+        <file alias="Moon.qml">Moon.qml</file>
+        <file alias="TrafficGraph.qml">TrafficGraph.qml</file>
+        <file alias="TunnelPage.qml">TunnelPage.qml</file>
+        <file alias="wiremoon.svg">../share/wiremoon.svg</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+    </qresource>
+</RCC>
