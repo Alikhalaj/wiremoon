@@ -125,6 +125,39 @@ private slots:
         QCOMPARE(control->property("checked").toBool(), false);
     }
 
+    void detailsOpenAndClose() {
+        auto *details = find("details");
+        auto *handle = find("detailsHandle");
+        const double full = details->height();
+        QVERIFY(full > 100);
+        auto drag = [&](int distance, double *during = nullptr) {
+            const QPoint from = handle->mapToScene({handle->width() / 2, handle->height() / 2}).toPoint();
+            QTest::mousePress(m_window, Qt::LeftButton, {}, from);
+            for (int step = 1; step <= 4; ++step)
+                QTest::mouseMove(m_window, from + QPoint(0, distance * step / 4));
+            if (during) {
+                // Layouts settle with the next frame; the button is still down.
+                QTest::qWait(100);
+                *during = details->height();
+            }
+            QTest::mouseRelease(m_window, Qt::LeftButton, {}, from + QPoint(0, distance));
+        };
+        // They follow the pointer, then finish closing on their own.
+        double during = 0;
+        drag(-100, &during);
+        QCOMPARE(qRound(full - during), 100);
+        QTRY_VERIFY(!details->isVisible());
+        drag(100);
+        QTRY_COMPARE(details->height(), full);
+        // A nudge changes nothing.
+        drag(-20);
+        QTRY_COMPARE(details->height(), full);
+        click(handle);
+        QTRY_VERIFY(!details->isVisible());
+        QTest::keyClick(m_window, Qt::Key_D);
+        QTRY_COMPARE(details->height(), full);
+    }
+
     void editorSavesANewTunnel() {
         QTest::keyClick(m_window, Qt::Key_N);
         QCOMPARE(mode(), 1);

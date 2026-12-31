@@ -26,6 +26,7 @@ Not supported: `PreUp`, `PostUp`, `PreDown`, `PostDown` and `SaveConfig`, which 
 | X | Export tunnel |
 | C | Copy the public key |
 | Delete | Delete tunnel |
+| D | Show or hide the details (or drag their handle) |
 | L | Show or hide the log |
 | Ctrl+S | Save in the editor |
 | Esc | Back |

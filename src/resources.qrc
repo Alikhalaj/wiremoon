@@ -4,6 +4,7 @@
         <file alias="AppButton.qml">AppButton.qml</file>
         <file alias="AskDialog.qml">AskDialog.qml</file>
         <file alias="Card.qml">Card.qml</file>
+        <file alias="DetailsHandle.qml">DetailsHandle.qml</file>
         <file alias="EditorPage.qml">EditorPage.qml</file>
         <file alias="InfoRow.qml">InfoRow.qml</file>
         <file alias="LogPage.qml">LogPage.qml</file>

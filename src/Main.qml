@@ -81,6 +81,7 @@ ApplicationWindow {
     Shortcut { sequence: "E"; enabled: win.free && win.hasTunnel; onActivated: win.edit(backend.selectedId) }
     Shortcut { sequence: "X"; enabled: win.free && win.hasTunnel; onActivated: backend.chooseExport() }
     Shortcut { sequence: "C"; enabled: win.free && win.mode === 0 && win.hasTunnel; onActivated: details.copyPublicKey() }
+    Shortcut { sequence: "D"; enabled: win.free && win.mode === 0 && win.hasTunnel; onActivated: details.toggleDetails() }
     Shortcut { sequence: "L"; enabled: win.free; onActivated: win.toggleLog() }
     Shortcut { sequence: "Delete"; enabled: win.free && win.mode === 0 && win.hasTunnel; onActivated: deleteDialog.open() }
     Shortcut { sequence: "Ctrl+S"; enabled: win.mode === 1 && !win.asking; onActivated: editor.save() }
@@ -380,6 +381,7 @@ ApplicationWindow {
                     { keys: "X", action: qsTr("Export tunnel") },
                     { keys: "C", action: qsTr("Copy the public key") },
                     { keys: "Delete", action: qsTr("Delete tunnel") },
+                    { keys: "D", action: qsTr("Show or hide the details") },
                     { keys: "L", action: qsTr("Show or hide the log") },
                     { keys: "Ctrl+S", action: qsTr("Save in the editor") },
                     { keys: "Esc", action: qsTr("Back") },

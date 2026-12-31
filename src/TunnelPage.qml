@@ -20,6 +20,7 @@ Flickable {
     ScrollBar.vertical: ScrollBar {}
 
     function copyPublicKey() { publicKey.copy() }
+    function toggleDetails() { handle.toggle() }
 
     function handshakeText(key) {
         translator.language
@@ -100,67 +101,90 @@ Flickable {
             TrafficGraph { Layout.fillWidth: true }
         }
 
-        Card {
-            title: qsTr("Interface")
-            InfoRow { id: publicKey; label: qsTr("Public key"); value: page.tunnel.publicKey ?? "" }
-            InfoRow { label: qsTr("Addresses"); value: page.tunnel.addresses ?? "" }
-            InfoRow { label: qsTr("DNS servers"); value: page.tunnel.dns ?? "" }
-            InfoRow { label: qsTr("Listen port"); value: page.tunnel.listenPort ? String(page.tunnel.listenPort) : "" }
-            InfoRow { label: qsTr("MTU"); value: page.tunnel.mtu ? String(page.tunnel.mtu) : "" }
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 12
-                Label {
-                    Layout.fillWidth: true
-                    text: qsTr("Connect automatically")
-                    color: Qt.alpha(theme.foreground, 0.75)
-                    font.pixelSize: 13
-                    wrapMode: Text.Wrap
-                    horizontalAlignment: Text.AlignLeft
-                }
-                Switch {
-                    objectName: "autoconnect"
-                    focusPolicy: Qt.NoFocus
-                    Accessible.name: qsTr("Connect automatically")
-                    checked: page.tunnel.autoconnect ?? false
-                    onToggled: {
-                        backend.setAutoconnect(page.tunnel.id, checked)
-                        // The click broke the binding; the backend has the truth.
-                        checked = Qt.binding(() => page.tunnel.autoconnect ?? false)
-                    }
-                }
-            }
+        DetailsHandle {
+            id: handle
+            objectName: "detailsHandle"
+            fullHeight: details.implicitHeight
         }
 
-        Repeater {
-            model: page.tunnel.peers ?? []
-            delegate: Card {
-                id: peer
-                required property var modelData
-                title: qsTr("Peer")
-                InfoRow { label: qsTr("Public key"); value: peer.modelData.publicKey }
-                InfoRow { label: qsTr("Endpoint"); value: peer.modelData.endpoint }
-                InfoRow { label: qsTr("Allowed IPs"); value: peer.modelData.allowedIps }
-                InfoRow {
-                    label: qsTr("Preshared key")
-                    value: peer.modelData.presharedKey ? qsTr("Enabled") : ""
-                    copyable: false
+        Item {
+            objectName: "details"
+            Layout.fillWidth: true
+            Layout.preferredHeight: details.implicitHeight * handle.reveal
+            visible: handle.reveal > 0
+            opacity: handle.reveal
+            clip: true
+
+            ColumnLayout {
+                id: details
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                spacing: 16
+
+                Card {
+                    title: qsTr("Interface")
+                    InfoRow { id: publicKey; label: qsTr("Public key"); value: page.tunnel.publicKey ?? "" }
+                    InfoRow { label: qsTr("Addresses"); value: page.tunnel.addresses ?? "" }
+                    InfoRow { label: qsTr("DNS servers"); value: page.tunnel.dns ?? "" }
+                    InfoRow { label: qsTr("Listen port"); value: page.tunnel.listenPort ? String(page.tunnel.listenPort) : "" }
+                    InfoRow { label: qsTr("MTU"); value: page.tunnel.mtu ? String(page.tunnel.mtu) : "" }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 12
+                        Label {
+                            Layout.fillWidth: true
+                            text: qsTr("Connect automatically")
+                            color: Qt.alpha(theme.foreground, 0.75)
+                            font.pixelSize: 13
+                            wrapMode: Text.Wrap
+                            horizontalAlignment: Text.AlignLeft
+                        }
+                        Switch {
+                            objectName: "autoconnect"
+                            focusPolicy: Qt.NoFocus
+                            Accessible.name: qsTr("Connect automatically")
+                            checked: page.tunnel.autoconnect ?? false
+                            onToggled: {
+                                backend.setAutoconnect(page.tunnel.id, checked)
+                                // The click broke the binding; the backend has the truth.
+                                checked = Qt.binding(() => page.tunnel.autoconnect ?? false)
+                            }
+                        }
+                    }
                 }
-                InfoRow {
-                    label: qsTr("Keepalive")
-                    value: peer.modelData.keepalive ? qsTr("Every %Ln seconds", "", peer.modelData.keepalive) : ""
-                    copyable: false
-                }
-                InfoRow {
-                    label: qsTr("Latest handshake")
-                    value: page.handshakeText(peer.modelData.publicKey)
-                    copyable: false
-                }
-                AppButton {
-                    Layout.topMargin: 8
-                    visible: page.up
-                    text: qsTr("Check handshake")
-                    onClicked: backend.askHandshakes()
+
+                Repeater {
+                    model: page.tunnel.peers ?? []
+                    delegate: Card {
+                        id: peer
+                        required property var modelData
+                        title: qsTr("Peer")
+                        InfoRow { label: qsTr("Public key"); value: peer.modelData.publicKey }
+                        InfoRow { label: qsTr("Endpoint"); value: peer.modelData.endpoint }
+                        InfoRow { label: qsTr("Allowed IPs"); value: peer.modelData.allowedIps }
+                        InfoRow {
+                            label: qsTr("Preshared key")
+                            value: peer.modelData.presharedKey ? qsTr("Enabled") : ""
+                            copyable: false
+                        }
+                        InfoRow {
+                            label: qsTr("Keepalive")
+                            value: peer.modelData.keepalive ? qsTr("Every %Ln seconds", "", peer.modelData.keepalive) : ""
+                            copyable: false
+                        }
+                        InfoRow {
+                            label: qsTr("Latest handshake")
+                            value: page.handshakeText(peer.modelData.publicKey)
+                            copyable: false
+                        }
+                        AppButton {
+                            Layout.topMargin: 8
+                            visible: page.up
+                            text: qsTr("Check handshake")
+                            onClicked: backend.askHandshakes()
+                        }
+                    }
                 }
             }
         }
