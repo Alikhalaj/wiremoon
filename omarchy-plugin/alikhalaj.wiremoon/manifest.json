@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "alikhalaj.wiremoon",
+  "name": "Wiremoon",
+  "version": "1.0.0",
+  "author": "alikhalaj",
+  "description": "Switch Wiremoon's WireGuard tunnels from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Wiremoon",
+    "description": "Switch Wiremoon's WireGuard tunnels from the bar",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

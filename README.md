@@ -32,14 +32,55 @@ Not supported: `PreUp`, `PostUp`, `PreDown`, `PostDown` and `SaveConfig`, which 
 | ? | Show or hide the shortcuts |
 | Q | Quit |
 
-## Build
+## Install on Arch Linux
 
-Needs CMake, a C++17 compiler, Qt 6 (base, declarative, svg, wayland), OpenSSL, NetworkManager and wireguard-tools.
+1. Install the dependencies:
+
+   ```sh
+   sudo pacman -Syu --needed base-devel cmake git qt6-base qt6-declarative qt6-svg qt6-wayland openssl networkmanager wireguard-tools polkit xdg-desktop-portal-gtk
+   ```
+
+   `xdg-desktop-portal-gtk` draws the import and export dialogs. Any other portal backend with a file chooser does too.
+
+2. NetworkManager has to be the service that runs your network. Omarchy and most desktops have it running already; check with:
+
+   ```sh
+   systemctl is-active NetworkManager
+   ```
+
+   If it says `inactive`, something else (systemd-networkd, iwd, dhcpcd) may be managing your connection. Move over to NetworkManager before you enable it, since running two at once breaks the network.
+
+3. Download, build and install, for your user only:
+
+   ```sh
+   git clone https://github.com/Alikhalaj/wiremoon.git
+   cd wiremoon
+   bin/build
+   cmake --install build --prefix ~/.local
+   ```
+
+   Wiremoon is now in your app launcher. To start it from a terminal too, `~/.local/bin` has to be in your `PATH`. For every user of the machine, install with `sudo cmake --install build --prefix /usr/local` instead.
+
+To update, run `git pull`, then the last two commands again. To uninstall, run `xargs rm < build/install_manifest.txt` (with `sudo` if you installed with it); your tunnels stay in NetworkManager.
+
+## Omarchy bar plugin
+
+A moon in the Omarchy bar: full when a tunnel is active, new when none is. Click it to switch tunnels and see their traffic; right-click it to open Wiremoon. From the `wiremoon` folder:
 
 ```sh
-bin/build
+mkdir -p ~/.config/omarchy/plugins
+cp -r omarchy-plugin/alikhalaj.wiremoon ~/.config/omarchy/plugins/
+omarchy plugin validate ~/.config/omarchy/plugins/alikhalaj.wiremoon
+omarchy bar put alikhalaj.wiremoon --section right
+```
+
+To remove it, run `omarchy plugin remove alikhalaj.wiremoon`.
+
+## Development
+
+```sh
 bin/test -j3
-cmake --install build --prefix ~/.local
+node omarchy-plugin/alikhalaj.wiremoon/tests/model.test.js   # needs nodejs
 ```
 
 `build/wiremoon --demo` shows made-up tunnels and leaves the real ones alone. `cmake --build build --target live_check && build/live_check` tries a throwaway tunnel in the real NetworkManager.

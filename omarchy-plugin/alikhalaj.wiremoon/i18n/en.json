@@ -1,0 +1,14 @@
+{
+  "title": "Wiremoon",
+  "tooltip.off": "No active tunnel",
+  "tooltip.on": "Active: %1",
+  "state.up": "Active",
+  "state.down": "Inactive",
+  "state.starting": "Activating…",
+  "state.stopping": "Deactivating…",
+  "state.traffic": "↓ %1  ↑ %2",
+  "empty": "No tunnels yet. Add one in Wiremoon.",
+  "open": "Open Wiremoon",
+  "error.toggle": "Could not switch %1",
+  "error.list": "NetworkManager isn't answering"
+}
